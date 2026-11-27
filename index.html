@@ -1,448 +1,471 @@
-<body style="background-color: #080a0d; margin: 0; padding: 20px;">
-<style>
-  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>한결물산 HR 인트라넷 - 윤지한</title>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
 
-  .yjh-portal {
-    max-width: 600px;
-    margin: 20px auto;
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-    background-color: #0d1015;
-    color: #e2e6f0;
-    border: 1px solid #232936;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
-    line-height: 1.6;
-    box-sizing: border-box;
-  }
+    body {
+      background-color: #f4efe8;
+      margin: 0;
+      padding: 24px 12px;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    }
 
-  .yjh-portal * {
-    box-sizing: border-box;
-  }
+    .yjh-portal {
+      max-width: 600px;
+      margin: 0 auto;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background-color: #fdfbf7;
+      color: #36302a;
+      border: 1px solid #e6dfd3;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(92, 77, 60, 0.08);
+      line-height: 1.65;
+      box-sizing: border-box;
+    }
 
-  /* 상단 브라우저 / 인트라넷 헤더 바 */
-  .yjh-topbar {
-    background-color: #141821;
-    border-bottom: 1px solid #222836;
-    padding: 10px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
+    .yjh-portal * {
+      box-sizing: border-box;
+    }
 
-  .yjh-dots {
-    display: flex;
-    gap: 6px;
-  }
+    /* 상단 브라우저 / 인트라넷 헤더 바 */
+    .yjh-topbar {
+      background-color: #f6f1e9;
+      border-bottom: 1px solid #e6dfd3;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
 
-  .yjh-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background-color: #2d3545;
-  }
+    .yjh-dots {
+      display: flex;
+      gap: 6px;
+    }
 
-  .yjh-dot:first-child { background-color: #5c3a42; }
-  .yjh-dot:nth-child(2) { background-color: #594f38; }
-  .yjh-dot:nth-child(3) { background-color: #365245; }
+    .yjh-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
 
-  .yjh-url-bar {
-    flex: 1;
-    background-color: #0b0d12;
-    border: 1px solid #1e2430;
-    border-radius: 6px;
-    padding: 4px 12px;
-    font-size: 11px;
-    color: #7d899e;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+    .yjh-dot:first-child { background-color: #d9a59c; }
+    .yjh-dot:nth-child(2) { background-color: #dfc392; }
+    .yjh-dot:nth-child(3) { background-color: #a4c2a8; }
 
-  .yjh-url-bar span {
-    color: #7ea0d4;
-  }
+    .yjh-url-bar {
+      flex: 1;
+      background-color: #ffffff;
+      border: 1px solid #e3dbd0;
+      border-radius: 6px;
+      padding: 4px 12px;
+      font-size: 11px;
+      color: #8c8175;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-  .yjh-status-pill {
-    font-size: 10px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 4px;
-    background-color: rgba(56, 139, 108, 0.15);
-    color: #6cc9a4;
-    border: 1px solid rgba(108, 201, 164, 0.25);
-    white-space: nowrap;
-  }
+    .yjh-url-bar span {
+      color: #8f6b47;
+      font-weight: 600;
+    }
 
-  /* 라디오 버튼 숨김 (CSS 탭 전환용) */
-  .yjh-radio {
-    display: none;
-  }
+    .yjh-status-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background-color: #ebf3ec;
+      color: #487854;
+      border: 1px solid #cce0cf;
+      white-space: nowrap;
+    }
 
-  /* 내비게이션 탭 바 */
-  .yjh-nav {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    background-color: #11151d;
-    border-bottom: 1px solid #222836;
-  }
+    /* 라디오 버튼 숨김 (CSS 탭 전환용) */
+    .yjh-radio {
+      display: none;
+    }
 
-  .yjh-tab-label {
-    padding: 13px 8px;
-    text-align: center;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #788499;
-    cursor: pointer;
-    border-bottom: 2px solid transparent;
-    transition: all 0.2s ease;
-    user-select: none;
-  }
+    /* 내비게이션 탭 바 */
+    .yjh-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background-color: #f9f5ee;
+      border-bottom: 1px solid #e6dfd3;
+    }
 
-  .yjh-tab-label:hover {
-    color: #c2cce0;
-    background-color: #161b26;
-  }
+    .yjh-tab-label {
+      padding: 13px 8px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #8f8477;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
 
-  #yjh-tab1:checked ~ .yjh-nav label[for="yjh-tab1"],
-  #yjh-tab2:checked ~ .yjh-nav label[for="yjh-tab2"],
-  #yjh-tab3:checked ~ .yjh-nav label[for="yjh-tab3"] {
-    color: #ffffff;
-    border-bottom-color: #6b8ec7;
-    background-color: #161b26;
-  }
+    .yjh-tab-label:hover {
+      color: #54493e;
+      background-color: #f3ede2;
+    }
 
-  #yjh-tab2:checked ~ .yjh-nav label[for="yjh-tab2"] {
-    border-bottom-color: #c76b7e;
-    color: #f2c4ce;
-  }
+    #yjh-tab1:checked ~ .yjh-nav label[for="yjh-tab1"],
+    #yjh-tab2:checked ~ .yjh-nav label[for="yjh-tab2"],
+    #yjh-tab3:checked ~ .yjh-nav label[for="yjh-tab3"] {
+      color: #3d3228;
+      border-bottom-color: #9e7b56;
+      background-color: #fdfbf7;
+    }
 
-  /* 페이지 패널 제어 */
-  .yjh-page {
-    display: none;
-    padding: 22px;
-    animation: yjhFadeIn 0.25s ease;
-  }
+    #yjh-tab2:checked ~ .yjh-nav label[for="yjh-tab2"] {
+      border-bottom-color: #b55d68;
+      color: #8f3d47;
+    }
 
-  @keyframes yjhFadeIn {
-    from { opacity: 0; transform: translateY(4px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+    /* 페이지 패널 제어 */
+    .yjh-page {
+      display: none;
+      padding: 22px;
+      animation: yjhFadeIn 0.25s ease;
+    }
 
-  #yjh-tab1:checked ~ .yjh-content .yjh-page-1,
-  #yjh-tab2:checked ~ .yjh-content .yjh-page-2,
-  #yjh-tab3:checked ~ .yjh-content .yjh-page-3 {
-    display: block;
-  }
+    @keyframes yjhFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-  /* [PAGE 1] 스플릿 히어로 영역 */
-  .yjh-split-hero {
-    display: grid;
-    grid-template-columns: 185px 1fr;
-    gap: 18px;
-    background-color: #131720;
-    border: 1px solid #222836;
-    border-radius: 10px;
-    padding: 14px;
-    margin-bottom: 18px;
-  }
+    #yjh-tab1:checked ~ .yjh-content .yjh-page-1,
+    #yjh-tab2:checked ~ .yjh-content .yjh-page-2,
+    #yjh-tab3:checked ~ .yjh-content .yjh-page-3 {
+      display: block;
+    }
 
-  .yjh-photo-box {
-    position: relative;
-    width: 100%;
-    height: 220px;
-    border-radius: 8px;
-    overflow: hidden;
-    border: 1px solid #2b3344;
-    background-color: #1a202c;
-  }
-
-  .yjh-photo-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
-  }
-
-  .yjh-photo-tag {
-    position: absolute;
-    bottom: 8px;
-    left: 8px;
-    right: 8px;
-    background: rgba(13, 16, 21, 0.85);
-    backdrop-filter: blur(4px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 5px;
-    padding: 4px 8px;
-    font-size: 10.5px;
-    color: #a8b7d4;
-    text-align: center;
-  }
-
-  .yjh-id-info {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .yjh-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-bottom: 8px;
-  }
-
-  .yjh-tag {
-    font-size: 10.5px;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 4px;
-    background-color: #1c2433;
-    color: #9bb3db;
-    border: 1px solid #2c384f;
-  }
-
-  .yjh-tag.red {
-    background-color: #2b181e;
-    color: #e09ba8;
-    border-color: #4a2631;
-  }
-
-  .yjh-title-block h2 {
-    margin: 0;
-    font-size: 24px;
-    font-weight: 700;
-    color: #ffffff;
-    letter-spacing: -0.02em;
-  }
-
-  .yjh-title-block p {
-    margin: 2px 0 0;
-    font-size: 11.5px;
-    color: #7c889e;
-    letter-spacing: 0.08em;
-  }
-
-  .yjh-mini-table {
-    margin-top: 12px;
-    border-top: 1px solid #202634;
-    padding-top: 10px;
-    display: grid;
-    grid-template-columns: 68px 1fr;
-    row-gap: 6px;
-    font-size: 12.5px;
-  }
-
-  .yjh-mini-table dt {
-    color: #778399;
-    font-weight: 500;
-  }
-
-  .yjh-mini-table dd {
-    margin: 0;
-    color: #e6eaf2;
-    font-weight: 600;
-  }
-
-  /* 메신저 말풍선 대사 카드 */
-  .yjh-chat-card {
-    background-color: #131720;
-    border: 1px solid #222836;
-    border-radius: 10px;
-    padding: 14px 16px;
-    margin-bottom: 18px;
-  }
-
-  .yjh-chat-header {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    color: #768299;
-    margin-bottom: 8px;
-  }
-
-  .yjh-chat-bubble {
-    background-color: #1b2230;
-    border: 1px solid #2a344a;
-    border-radius: 4px 12px 12px 12px;
-    padding: 11px 14px;
-    font-size: 13.5px;
-    color: #eef2fa;
-  }
-
-  .yjh-chat-action {
-    margin-top: 8px;
-    font-size: 12px;
-    color: #8b98b0;
-  }
-
-  /* 공통 섹션 타이틀 & 박스 */
-  .yjh-heading {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #7d96bf;
-    margin: 0 0 10px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .yjh-heading::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background-color: #202634;
-  }
-
-  .yjh-card-box {
-    background-color: #131720;
-    border: 1px solid #222836;
-    border-radius: 9px;
-    padding: 14px 16px;
-    font-size: 13px;
-    color: #cbd2e0;
-    margin-bottom: 16px;
-  }
-
-  .yjh-card-box:last-child {
-    margin-bottom: 0;
-  }
-
-  .yjh-card-box p {
-    margin: 0 0 8px;
-  }
-
-  .yjh-card-box p:last-child {
-    margin-bottom: 0;
-  }
-
-  /* [PAGE 2] 시크릿 도시에 (집착/이중성) */
-  .yjh-alert-banner {
-    background-color: rgba(54, 24, 33, 0.55);
-    border: 1px solid #542835;
-    border-radius: 8px;
-    padding: 11px 14px;
-    font-size: 12px;
-    color: #e3a6b2;
-    margin-bottom: 16px;
-  }
-
-  .yjh-trait-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-
-  .yjh-trait {
-    background-color: #131720;
-    border: 1px solid #232938;
-    border-radius: 8px;
-    padding: 12px;
-  }
-
-  .yjh-trait-title {
-    font-size: 11px;
-    font-weight: 700;
-    color: #d48c9a;
-    margin-bottom: 4px;
-  }
-
-  .yjh-trait-desc {
-    font-size: 12.5px;
-    color: #d5dce8;
-  }
-
-  /* 스포일러 블러 박스 (마우스 오버/터치 시 선명해짐) */
-  .yjh-redact-box {
-    background-color: #151218;
-    border: 1px dashed #4a2934;
-    border-radius: 8px;
-    padding: 14px;
-    margin-top: 12px;
-  }
-
-  .yjh-redact-label {
-    font-size: 11px;
-    font-weight: 700;
-    color: #c97989;
-    margin-bottom: 6px;
-  }
-
-  .yjh-redact-text {
-    font-size: 12.5px;
-    color: #e6ced3;
-    filter: blur(4px);
-    transition: filter 0.25s ease;
-    cursor: pointer;
-  }
-
-  .yjh-redact-box:hover .yjh-redact-text,
-  .yjh-redact-box:active .yjh-redact-text {
-    filter: blur(0);
-  }
-
-  /* [PAGE 3] 가이드 및 상태창 */
-  .yjh-guide-list {
-    margin: 0;
-    padding-left: 18px;
-    font-size: 13px;
-    color: #ccd3e0;
-  }
-
-  .yjh-guide-list li {
-    margin-bottom: 8px;
-  }
-
-  .yjh-guide-list li:last-child {
-    margin-bottom: 0;
-  }
-
-  .yjh-terminal {
-    background-color: #090b0f;
-    border: 1px solid #212838;
-    border-radius: 8px;
-    padding: 13px 15px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 12px;
-    color: #9cb2d6;
-    line-height: 1.65;
-  }
-
-  /* 하단 푸터 */
-  .yjh-footer {
-    background-color: #11151d;
-    border-top: 1px solid #222836;
-    padding: 11px 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 11px;
-    color: #687387;
-  }
-
-  @media (max-width: 480px) {
+    /* [PAGE 1] 스플릿 히어로 영역 */
     .yjh-split-hero {
-      grid-template-columns: 1fr;
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 18px;
+      background-color: #f8f4ec;
+      border: 1px solid #e8e0d4;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
     }
+
     .yjh-photo-box {
-      height: 270px;
+      position: relative;
+      width: 100%;
+      height: 225px;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid #dfd6c7;
+      background-color: #efe9df;
     }
-    .yjh-trait-grid {
-      grid-template-columns: 1fr;
+
+    .yjh-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
     }
-    .yjh-footer {
-      flex-direction: column;
-      gap: 4px;
+
+    .yjh-photo-tag {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      background: rgba(253, 251, 247, 0.9);
+      backdrop-filter: blur(4px);
+      border: 1px solid #e2d9cb;
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #6b5d4f;
       text-align: center;
     }
-  }
-</style>
+
+    .yjh-id-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .yjh-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .yjh-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background-color: #efe8dc;
+      color: #75604a;
+      border: 1px solid #dfd4c3;
+    }
+
+    .yjh-tag.red {
+      background-color: #f7e6e8;
+      color: #9e4752;
+      border-color: #e8c5ca;
+    }
+
+    .yjh-title-block h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      color: #2b241d;
+      letter-spacing: -0.02em;
+    }
+
+    .yjh-title-block p {
+      margin: 2px 0 0;
+      font-size: 11px;
+      font-weight: 600;
+      color: #96897b;
+      letter-spacing: 0.08em;
+    }
+
+    .yjh-mini-table {
+      margin-top: 12px;
+      border-top: 1px solid #e6ded1;
+      padding-top: 10px;
+      display: grid;
+      grid-template-columns: 68px 1fr;
+      row-gap: 6px;
+      font-size: 12.5px;
+    }
+
+    .yjh-mini-table dt {
+      color: #8c7f70;
+      font-weight: 500;
+    }
+
+    .yjh-mini-table dd {
+      margin: 0;
+      color: #362e26;
+      font-weight: 600;
+    }
+
+    /* 메신저 말풍선 대사 카드 */
+    .yjh-chat-card {
+      background-color: #ffffff;
+      border: 1px solid #e8e1d5;
+      border-radius: 11px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(84, 70, 54, 0.03);
+    }
+
+    .yjh-chat-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: #948778;
+      margin-bottom: 8px;
+    }
+
+    .yjh-chat-bubble {
+      background-color: #f6efe4;
+      border: 1px solid #e6dac8;
+      border-radius: 4px 13px 13px 13px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #332a21;
+    }
+
+    .yjh-chat-action {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #7d7163;
+    }
+
+    /* 공통 섹션 타이틀 & 박스 */
+    .yjh-heading {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #947656;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .yjh-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: #e8e0d4;
+    }
+
+    .yjh-card-box {
+      background-color: #ffffff;
+      border: 1px solid #e8e1d5;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #4a4138;
+      margin-bottom: 16px;
+    }
+
+    .yjh-card-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .yjh-card-box p {
+      margin: 0 0 8px;
+    }
+
+    .yjh-card-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* [PAGE 2] 시크릿 도시에 (집착/이중성) */
+    .yjh-alert-banner {
+      background-color: #fbf0f1;
+      border: 1px solid #ebd0d3;
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 12px;
+      color: #8f3f49;
+      margin-bottom: 16px;
+    }
+
+    .yjh-trait-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .yjh-trait {
+      background-color: #ffffff;
+      border: 1px solid #e8e1d5;
+      border-radius: 9px;
+      padding: 12px;
+    }
+
+    .yjh-trait-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #a64b56;
+      margin-bottom: 4px;
+    }
+
+    .yjh-trait-desc {
+      font-size: 12.5px;
+      color: #4d443b;
+    }
+
+    /* 스포일러 블러 박스 (마우스 오버/터치 시 선명해짐) */
+    .yjh-redact-box {
+      background-color: #fbf5f5;
+      border: 1px dashed #d9a7ad;
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .yjh-redact-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #a64b56;
+      margin-bottom: 6px;
+    }
+
+    .yjh-redact-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #752d36;
+      filter: blur(4px);
+      transition: filter 0.25s ease;
+      cursor: pointer;
+    }
+
+    .yjh-redact-box:hover .yjh-redact-text,
+    .yjh-redact-box:active .yjh-redact-text {
+      filter: blur(0);
+    }
+
+    /* [PAGE 3] 가이드 및 상태창 */
+    .yjh-guide-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: #4a4138;
+    }
+
+    .yjh-guide-list li {
+      margin-bottom: 8px;
+    }
+
+    .yjh-guide-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .yjh-terminal {
+      background-color: #f7f3eb;
+      border: 1px solid #e3dacb;
+      border-radius: 8px;
+      padding: 13px 15px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: #5c4e3f;
+      line-height: 1.65;
+    }
+
+    /* 하단 푸터 */
+    .yjh-footer {
+      background-color: #f6f1e9;
+      border-top: 1px solid #e6dfd3;
+      padding: 11px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #918577;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 10px 8px;
+      }
+      .yjh-split-hero {
+        grid-template-columns: 1fr;
+      }
+      .yjh-photo-box {
+        height: 270px;
+      }
+      .yjh-trait-grid {
+        grid-template-columns: 1fr;
+      }
+      .yjh-footer {
+        flex-direction: column;
+        gap: 4px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
 
 <div class="yjh-portal">
   <!-- 상단 인트라넷 바 -->
@@ -596,3 +619,6 @@
     <span>All characters depicted are adults (28+).</span>
   </div>
 </div>
+
+</body>
+</html>
