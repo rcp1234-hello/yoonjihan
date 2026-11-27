@@ -134,7 +134,7 @@
     /* 페이지 패널 제어 */
     .yjh-page {
       display: none;
-      padding: 22px;
+      padding: 22px 22px 16px;
       animation: yjhFadeIn 0.25s ease;
     }
 
@@ -375,7 +375,7 @@
       color: #4d443b;
     }
 
-    /* 스포일러 블러 박스 (마우스 오버/터치 시 선명해짐) */
+    /* 스포일러 블러 박스 */
     .yjh-redact-box {
       background-color: #fbf5f5;
       border: 1px dashed #d9a7ad;
@@ -432,6 +432,59 @@
       line-height: 1.65;
     }
 
+    /* 하단 다운로드 CTA 버튼 영역 */
+    .yjh-cta-area {
+      padding: 4px 22px 22px;
+    }
+
+    .yjh-download-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, #8c6a47 0%, #6e5032 100%);
+      color: #fdfbf7;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      border-radius: 10px;
+      border: 1px solid #5e4328;
+      box-shadow: 0 6px 16px rgba(110, 80, 50, 0.18);
+      transition: all 0.2s ease;
+    }
+
+    .yjh-download-btn:hover {
+      background: linear-gradient(135deg, #7a5b3b 0%, #5c4127 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 9px 22px rgba(110, 80, 50, 0.26);
+    }
+
+    .yjh-download-btn:active {
+      transform: translateY(0);
+    }
+
+    .yjh-download-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: #fdfbf7;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .yjh-download-sub {
+      display: block;
+      text-align: center;
+      font-size: 11px;
+      color: #918577;
+      margin-top: 7px;
+    }
+
     /* 하단 푸터 */
     .yjh-footer {
       background-color: #f6f1e9;
@@ -456,6 +509,9 @@
       }
       .yjh-trait-grid {
         grid-template-columns: 1fr;
+      }
+      .yjh-cta-area {
+        padding: 4px 16px 18px;
       }
       .yjh-footer {
         flex-direction: column;
@@ -595,15 +651,16 @@
         <ul class="yjh-guide-list">
           <li><strong>관계 설정:</strong> {{user}}는 한결물산 마케팅팀의 직장 선배(윤지한보다 연상)입니다.</li>
           <li><strong>페르소나 권장 항목:</strong> 유저 페르소나에 <strong>이름·성별·외모</strong>를 적어 주시면 성별에 맞춰 호칭('누나' 또는 '형')과 묘사가 자연스럽게 반영됩니다.</li>
-          <li><strong>서술 시점:</strong> 3인칭 전지적 시점으로 윤지한의 다정한 겉행동과 서늘한 속마음이 함께 묘사됩니다.</li>
+          <li><strong>서술 시점:</strong> 3인칭 전지적 시점으로 윤지한의 겉행동과 속마음이 함께 묘사됩니다.</li>
         </ul>
       </div>
 
       <div class="yjh-heading">STATUS WINDOW PREVIEW</div>
       <div class="yjh-card-box">
-        <p>매 응답 하단에 현재 시간, 장소, 윤지한의 속마음 요약과 호감도(0~100, 초기값 35)가 출력됩니다.</p>
+        <p>매 응답 하단에 현재 날짜, 날씨, 장소, 윤지한의 속마음 요약과 호감도(0~100, 초기값 35)가 출력됩니다.</p>
         <div class="yjh-terminal">
-          날짜 및 시간: 평일 오전 8시 40분<br>
+          날짜 및 시간: 2026년 11월 16일 월요일 오전 8시 40분<br>
+          날씨: ☀️ 맑음 11°C<br>
           장소: 한결물산 본사 마케팅팀 사무실<br>
           현재 상태(속마음 요약): 선배와 단둘이 마주해 기분이 좋음<br>
           호감도: 35/100
@@ -613,9 +670,22 @@
 
   </div>
 
+  <!-- 다운로드 버튼 영역 -->
+  <div class="yjh-cta-area">
+    <a href="https://drive.proton.me/urls/W2FKZVNZGG#wKiOVskUSKK6" target="_blank" rel="noopener noreferrer" class="yjh-download-btn">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+      <span>만나러 가기</span>
+    </a>
+    <span class="yjh-download-sub">RisuAI 캐릭터 카드(.charx / .png) 다운로드 링크로 이동합니다</span>
+  </div>
+
   <!-- 하단 푸터 -->
   <div class="yjh-footer">
-    <span>HANGYEOL CORP.</span>
+    <span>HANGYEOL CORP. </span>
     <span>HR SYSTEM</span>
   </div>
 </div>
